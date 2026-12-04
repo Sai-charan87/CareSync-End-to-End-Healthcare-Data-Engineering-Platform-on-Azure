@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-CareSync-Proj"
+		},
+		"LS_adls_accountKey": {
+			"value": ""
+		},
+		"AzureKeyVault1_properties_typeProperties_baseUrl": {
+			"value": "https://kv-CareSync-Proj.vault.azure.net/"
+		},
+		"LS_Postgres_properties_typeProperties_server": {
+			"value": "ep-dawn-leaf-bcf9pjne-pooler.c-16.us-east-1.aws.neon.tech"
+		},
+		"LS_Postgres_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_Postgres_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		},
+		"LS_adb_properties_typeProperties_existingClusterId": {
+			"value": "1203-191112-cg3hftkn"
+		},
+		"LS_adls_properties_typeProperties_url": {
+			"value": "https://adlscaresyncproj.dfs.core.windows.net/"
+		},
+		"LS_sql_db_properties_typeProperties_server": {
+			"value": "sql-server-caresync-proj.database.windows.net"
+		},
+		"LS_sql_db_properties_typeProperties_database": {
+			"value": "sql-db-caresync"
+		},
+		"LS_sql_db_properties_typeProperties_userName": {
+			"value": "sai"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}
