@@ -142,7 +142,7 @@
 				"typeProperties": {
 					"notebookPath": "/CareSync/caresync-adb-repo/Landing_to_Bronze",
 					"baseParameters": {
-						"source_systsem": {
+						"source_system": {
 							"value": "@activity('Read table details').output.firstRow.source_system",
 							"type": "Expression"
 						},
@@ -197,11 +197,51 @@
 					"referenceName": "LS_adb",
 					"type": "LinkedServiceReference"
 				}
+			},
+			{
+				"name": "SUCCESS",
+				"type": "Script",
+				"dependsOn": [
+					{
+						"activity": "Broze to Silver",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"linkedServiceName": {
+					"referenceName": "LS_sql_db",
+					"type": "LinkedServiceReference"
+				},
+				"typeProperties": {
+					"scripts": [
+						{
+							"type": "Query",
+							"text": {
+								"value": "update ctrl.audit_log\nset end_time=sysutcdatetime(), status='SUCCESS',records_written=@{activity('Broze to Silver').output.runOutput}\nwhere adf_run_id=@{pipeline().parameters.adf_id} and table_id=@{pipeline().parameters.table_id}",
+								"type": "Expression"
+							}
+						}
+					],
+					"scriptBlockExecutionTimeout": "02:00:00"
+				}
 			}
 		],
 		"parameters": {
 			"table_id": {
 				"type": "string"
+			},
+			"adf_id": {
+				"type": "string",
+				"defaultValue": "a2"
 			}
 		},
 		"variables": {
