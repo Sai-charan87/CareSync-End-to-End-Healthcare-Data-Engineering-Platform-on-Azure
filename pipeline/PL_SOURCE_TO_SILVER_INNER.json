@@ -408,7 +408,7 @@
 												"type": "AzureBlobFSReadSettings",
 												"recursive": false,
 												"modifiedDatetimeStart": {
-													"value": "@activity('Read WaterMark').output.firstRow.watermark_value",
+													"value": "@variables('watermark_value')",
 													"type": "Expression"
 												},
 												"deleteFilesAfterCompletion": false
