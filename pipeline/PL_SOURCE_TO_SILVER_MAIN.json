@@ -154,12 +154,10 @@
 		],
 		"parameters": {
 			"source_system": {
-				"type": "string",
-				"defaultValue": "neon_postgres"
+				"type": "string"
 			},
 			"adf_id": {
-				"type": "string",
-				"defaultValue": "a3"
+				"type": "string"
 			}
 		},
 		"variables": {
