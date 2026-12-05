@@ -5,6 +5,11 @@
 			"referenceName": "LS_sql_db",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"ill": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "AzureSqlTable",
 		"schema": []
