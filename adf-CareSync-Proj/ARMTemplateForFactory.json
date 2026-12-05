@@ -699,6 +699,23 @@
 										],
 										"scriptBlockExecutionTimeout": "02:00:00"
 									}
+								},
+								{
+									"name": "Update Pipeline fail",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "Ingestion to Silver",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "Innere pipeline is failed",
+										"errorCode": "500"
+									}
 								}
 							]
 						}
