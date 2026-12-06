@@ -59,10 +59,7 @@
 				"userProperties": [],
 				"typeProperties": {
 					"variableName": "footer",
-					"value": {
-						"value": "if you need support please connect with xyz@gmail.com",
-						"type": "Expression"
-					}
+					"value": "If you need support, please connect with xyz@gmail.com"
 				}
 			},
 			{
