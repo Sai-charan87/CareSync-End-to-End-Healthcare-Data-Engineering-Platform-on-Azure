@@ -28,7 +28,7 @@
 						"referenceName": "DS_sql_db",
 						"type": "DatasetReference"
 					},
-					"firstRowOnly": true
+					"firstRowOnly": false
 				}
 			},
 			{
@@ -58,9 +58,9 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "email_subject",
+					"variableName": "footer",
 					"value": {
-						"value": "@{pipeline().globalParameters.env}|SUCCESS|CARESYNC MASTER RUN",
+						"value": "if you need support please connect with xyz@gmail.com",
 						"type": "Expression"
 					}
 				}
@@ -105,7 +105,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select count(*) from ctrl.audit_log where adf_run_id='@{pipeline().parameters.adf_run_id}'\nand status!='SUCCESS'",
+							"value": "select count(*) as count from ctrl.audit_log where adf_run_id='@{pipeline().parameters.adf_run_id}'\nand status!='SUCCESS'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -177,6 +177,9 @@
 				"type": "String"
 			},
 			"email body": {
+				"type": "String"
+			},
+			"footer": {
 				"type": "String"
 			}
 		},
