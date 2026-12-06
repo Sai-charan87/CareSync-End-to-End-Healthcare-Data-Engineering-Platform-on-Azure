@@ -154,9 +154,36 @@
 				"typeProperties": {
 					"variableName": "email body",
 					"value": {
-						"value": "{\n    \"subject\":\"@{variables('email_subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepient}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output.firstRow}\n}",
+						"value": "{\n    \"subject\":\"@{variables('email_subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepient}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output}\n}",
 						"type": "Expression"
 					}
+				}
+			},
+			{
+				"name": "Web1",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "preapare email body",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://prod-05.centralindia.logic.azure.com:443/workflows/d6d1e26fb2f84b348ea7712c34256bd0/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=kjpbxmSCBcg7mWZ3LnH4Gni-jWRoFec84d9pNNP6wxo"
 				}
 			}
 		],
