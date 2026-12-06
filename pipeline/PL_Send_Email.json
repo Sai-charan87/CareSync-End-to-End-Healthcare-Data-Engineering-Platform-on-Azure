@@ -154,7 +154,7 @@
 				"typeProperties": {
 					"variableName": "email body",
 					"value": {
-						"value": "{\n    \"subject\":\"@{variables('email_subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepient}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output}\n}",
+						"value": "{\n    \"subject\":\"@{variables('email_subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepients}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output}\n}",
 						"type": "Expression"
 					}
 				}
@@ -183,7 +183,11 @@
 					"headers": {
 						"Content-Type": "application/json"
 					},
-					"url": "https://prod-05.centralindia.logic.azure.com:443/workflows/d6d1e26fb2f84b348ea7712c34256bd0/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=kjpbxmSCBcg7mWZ3LnH4Gni-jWRoFec84d9pNNP6wxo"
+					"url": "https://prod-05.centralindia.logic.azure.com:443/workflows/d6d1e26fb2f84b348ea7712c34256bd0/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=kjpbxmSCBcg7mWZ3LnH4Gni-jWRoFec84d9pNNP6wxo",
+					"body": {
+						"value": "@variables('email body')",
+						"type": "Expression"
+					}
 				}
 			}
 		],
