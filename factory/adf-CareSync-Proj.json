@@ -10,7 +10,7 @@
 				"type": "string",
 				"value": "dev"
 			},
-			"email_recepient": {
+			"email_recepients": {
 				"type": "string",
 				"value": "s33631673@gmail.com"
 			}
