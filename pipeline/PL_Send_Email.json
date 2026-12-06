@@ -151,7 +151,7 @@
 				"typeProperties": {
 					"variableName": "email body",
 					"value": {
-						"value": "{\n    \"subject\":\"@{variables('subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepients}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output.value}\n}",
+						"value": "{\n    \"subject\":\"@{variables('subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepients}\",\n\"header\":\"@{variables('body_header')}\",\n\"status\":@{activity('Read all the status').output.value},\n\"footer\":@{variables('footer')}\n}",
 						"type": "Expression"
 					}
 				}
