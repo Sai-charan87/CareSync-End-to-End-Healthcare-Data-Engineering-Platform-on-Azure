@@ -82,7 +82,7 @@
 				},
 				"userProperties": [],
 				"typeProperties": {
-					"variableName": "body_header",
+					"variableName": "subject",
 					"value": {
 						"value": "@{pipeline().globalParameters.env}|@{if(greater(activity('Lookup1').output.firstRow.count,0 ),'FAILED' ,'SUCCESS')}|CARESYNC MASTER RUN",
 						"type": "Expression"
@@ -154,7 +154,7 @@
 				"typeProperties": {
 					"variableName": "email body",
 					"value": {
-						"value": "{\n    \"subject\":\"@{variables('email_subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepients}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output}\n}",
+						"value": "{\n    \"subject\":\"@{variables('subject')}\",\n     \"email_recepients\":\"@{pipeline().globalParameters.email_recepients}\",\n\"header\":\"@{variables('body_header')}\",\n\"footer\":\"@{variables('body_footer')}\",\n\"status\":@{activity('Read all the status').output.value}\n}",
 						"type": "Expression"
 					}
 				}
@@ -211,6 +211,9 @@
 				"type": "String"
 			},
 			"footer": {
+				"type": "String"
+			},
+			"subject": {
 				"type": "String"
 			}
 		},
