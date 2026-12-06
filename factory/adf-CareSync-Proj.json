@@ -8,7 +8,7 @@
 			},
 			"env": {
 				"type": "string",
-				"value": "dev"
+				"value": "DEV"
 			},
 			"email_recepients": {
 				"type": "string",
